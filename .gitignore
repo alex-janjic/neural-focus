@@ -1,0 +1,13 @@
+/build/
+/build-*/
+/dist/
+/.venv/
+/third_party/
+/benchmarks/datasets/raw/
+/benchmarks/datasets/work/
+/benchmarks/cache/
+/models/*.onnx
+/models/cache/
+.DS_Store
+*.part
+__pycache__/

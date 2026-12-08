@@ -1,0 +1,27 @@
+{
+  "production_model": {
+    "id": "dpdfnet2_48khz_hr",
+    "display_name": "DPDFNet-2 48 kHz",
+    "source": "https://huggingface.co/Ceva-IP/DPDFNet",
+    "revision": "dd6818d00f50c836fed43a6243ebe49116de5964",
+    "file": "onnx/dpdfnet2_48khz_hr.onnx",
+    "url": "https://huggingface.co/Ceva-IP/DPDFNet/resolve/dd6818d00f50c836fed43a6243ebe49116de5964/onnx/dpdfnet2_48khz_hr.onnx",
+    "onnx_sha256": "7f0575a5cec0ba4ffd8f8bd657e06d007e4ccdd955d76faab922b9d3291dc14b",
+    "onnx_bytes": 10493337,
+    "converted_file": "dpdfnet2_48khz_hr.nfm",
+    "converted_sha256": "bb46ed3ca3b7c5f3a1b333207219e184715129a8be5c9e93b3185a664f1a22d0",
+    "converter": "tools/convert_model.py (onnx==1.23.2, numpy==2.5.5)",
+    "license": "Apache-2.0",
+    "license_file": "licenses/DPDFNet-LICENSE.txt",
+    "code_repository": "https://github.com/ceva-ip/DPDFNet",
+    "code_revision": "9bd9844a",
+    "sample_rate": 48000,
+    "hop": 480,
+    "fft": 960,
+    "hop_latency_samples": 2400
+  },
+  "evaluated_candidates": [
+    {"id": "dpdfnet8_48khz_hr", "url": "https://huggingface.co/Ceva-IP/DPDFNet/resolve/dd6818d00f50c836fed43a6243ebe49116de5964/onnx/dpdfnet8_48khz_hr.onnx", "onnx_sha256": "7b3afbb260a08fe9af3d16e3bda992971be1e7e951d1dee7c2d235f5c43f5631", "license": "Apache-2.0"},
+    {"id": "DeepFilterNet3", "reference": "deep-filter 0.5.6 aarch64-apple-darwin (https://github.com/Rikorose/DeepFilterNet/releases/tag/v0.5.6)", "binary_sha256": "4601e7f4e4c03e59a4c5b5000216ef3add3e808799cfccd95e14e83ea4611081", "license": "MIT OR Apache-2.0"}
+  ]
+}

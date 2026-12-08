@@ -1,0 +1,134 @@
+[
+ {
+  "scenario": "keyboard_snr+0",
+  "item": "keyboard_snr+0_0_p257_271",
+  "files": [
+   "keyboard_snr+0_1_noisy.wav",
+   "keyboard_snr+0_2_neural_focus_75.wav",
+   "keyboard_snr+0_3_neural_focus_100.wav",
+   "keyboard_snr+0_4_deepfilternet3.wav",
+   "keyboard_snr+0_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "keyboard_snr+5",
+  "item": "keyboard_snr+5_0_p257_271",
+  "files": [
+   "keyboard_snr+5_1_noisy.wav",
+   "keyboard_snr+5_2_neural_focus_75.wav",
+   "keyboard_snr+5_3_neural_focus_100.wav",
+   "keyboard_snr+5_4_deepfilternet3.wav",
+   "keyboard_snr+5_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "mouseclick_snr+5",
+  "item": "mouseclick_snr+5_0_p257_118",
+  "files": [
+   "mouseclick_snr+5_1_noisy.wav",
+   "mouseclick_snr+5_2_neural_focus_75.wav",
+   "mouseclick_snr+5_3_neural_focus_100.wav",
+   "mouseclick_snr+5_4_deepfilternet3.wav",
+   "mouseclick_snr+5_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "fan_snr+0",
+  "item": "fan_snr+0_0_p232_284",
+  "files": [
+   "fan_snr+0_1_noisy.wav",
+   "fan_snr+0_2_neural_focus_75.wav",
+   "fan_snr+0_3_neural_focus_100.wav",
+   "fan_snr+0_4_deepfilternet3.wav",
+   "fan_snr+0_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "hum_snr+5",
+  "item": "hum_snr+5_0_p232_350",
+  "files": [
+   "hum_snr+5_1_noisy.wav",
+   "hum_snr+5_2_neural_focus_75.wav",
+   "hum_snr+5_3_neural_focus_100.wav",
+   "hum_snr+5_4_deepfilternet3.wav",
+   "hum_snr+5_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "traffic_snr+0",
+  "item": "traffic_snr+0_0_p232_350",
+  "files": [
+   "traffic_snr+0_1_noisy.wav",
+   "traffic_snr+0_2_neural_focus_75.wav",
+   "traffic_snr+0_3_neural_focus_100.wav",
+   "traffic_snr+0_4_deepfilternet3.wav",
+   "traffic_snr+0_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "office_snr+5",
+  "item": "office_snr+5_0_p232_379",
+  "files": [
+   "office_snr+5_1_noisy.wav",
+   "office_snr+5_2_neural_focus_75.wav",
+   "office_snr+5_3_neural_focus_100.wav",
+   "office_snr+5_4_deepfilternet3.wav",
+   "office_snr+5_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "cafeteria_snr+5",
+  "item": "cafeteria_snr+5_0_p232_284",
+  "files": [
+   "cafeteria_snr+5_1_noisy.wav",
+   "cafeteria_snr+5_2_neural_focus_75.wav",
+   "cafeteria_snr+5_3_neural_focus_100.wav",
+   "cafeteria_snr+5_4_deepfilternet3.wav",
+   "cafeteria_snr+5_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "kitchen_snr+0",
+  "item": "kitchen_snr+0_0_p257_118",
+  "files": [
+   "kitchen_snr+0_1_noisy.wav",
+   "kitchen_snr+0_2_neural_focus_75.wav",
+   "kitchen_snr+0_3_neural_focus_100.wav",
+   "kitchen_snr+0_4_deepfilternet3.wav",
+   "kitchen_snr+0_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "pink_snr-5",
+  "item": "pink_snr-5_0_p232_409",
+  "files": [
+   "pink_snr-5_1_noisy.wav",
+   "pink_snr-5_2_neural_focus_75.wav",
+   "pink_snr-5_3_neural_focus_100.wav",
+   "pink_snr-5_4_deepfilternet3.wav",
+   "pink_snr-5_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "reverb",
+  "item": "reverb_t600.4_0_p257_271",
+  "files": [
+   "reverb_1_noisy.wav",
+   "reverb_2_neural_focus_75.wav",
+   "reverb_3_neural_focus_100.wav",
+   "reverb_4_deepfilternet3.wav",
+   "reverb_5_clean_reference.wav"
+  ]
+ },
+ {
+  "scenario": "none",
+  "item": "clean_p232_284_lvl26",
+  "files": [
+   "none_1_noisy.wav",
+   "none_2_neural_focus_75.wav",
+   "none_3_neural_focus_100.wav",
+   "none_4_deepfilternet3.wav",
+   "none_5_clean_reference.wav"
+  ]
+ }
+]

@@ -1,0 +1,55 @@
+[PASS] component aufx/Nfoc/Nfcs is registered with macOS
+[PASS] component name 'Neural Focus: Neural Focus'
+[PASS] component version 1.0.0
+[PASS] instantiate + initialize @ 48000 Hz stereo
+[PASS] reports latency 2879 samples (59.979167 ms) @ 48000 Hz stereo
+[PASS] parameter 'Voice Focus' exposed @ 48000 Hz stereo
+[PASS] 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 48000 Hz stereo
+[PASS] host bypass keeps latency and passes delayed input @ 48000 Hz stereo
+[PASS] neural model active inside installed bundle: white noise reduced by 67.446582 dB @ 48000 Hz stereo
+[PASS] output finite @ 48000 Hz stereo
+[PASS] instantiate + initialize @ 48000 Hz mono
+[PASS] reports latency 2879 samples (59.979167 ms) @ 48000 Hz mono
+[PASS] parameter 'Voice Focus' exposed @ 48000 Hz mono
+[PASS] 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 48000 Hz mono
+[PASS] host bypass keeps latency and passes delayed input @ 48000 Hz mono
+[PASS] neural model active inside installed bundle: white noise reduced by 63.868007 dB @ 48000 Hz mono
+[PASS] output finite @ 48000 Hz mono
+[PASS] instantiate + initialize @ 96000 Hz stereo
+[PASS] reports latency 5918 samples (61.645833 ms) @ 96000 Hz stereo
+[PASS] parameter 'Voice Focus' exposed @ 96000 Hz stereo
+[PASS] 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 96000 Hz stereo
+[PASS] host bypass keeps latency and passes delayed input @ 96000 Hz stereo
+[PASS] neural model active inside installed bundle: white noise reduced by 70.220020 dB @ 96000 Hz stereo
+[PASS] output finite @ 96000 Hz stereo
+[PASS] instantiate + initialize @ 96000 Hz mono
+[PASS] reports latency 5918 samples (61.645833 ms) @ 96000 Hz mono
+[PASS] parameter 'Voice Focus' exposed @ 96000 Hz mono
+[PASS] 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 96000 Hz mono
+[PASS] host bypass keeps latency and passes delayed input @ 96000 Hz mono
+[PASS] neural model active inside installed bundle: white noise reduced by 66.726127 dB @ 96000 Hz mono
+[PASS] output finite @ 96000 Hz mono
+[PASS] instantiate + initialize @ 44100 Hz stereo
+[PASS] reports latency 2709 samples (61.428571 ms) @ 44100 Hz stereo
+[PASS] parameter 'Voice Focus' exposed @ 44100 Hz stereo
+[PASS] 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 44100 Hz stereo
+[PASS] host bypass keeps latency and passes delayed input @ 44100 Hz stereo
+[PASS] neural model active inside installed bundle: white noise reduced by 74.771525 dB @ 44100 Hz stereo
+[PASS] output finite @ 44100 Hz stereo
+[PASS] instantiate + initialize @ 44100 Hz mono
+[PASS] reports latency 2709 samples (61.428571 ms) @ 44100 Hz mono
+[PASS] parameter 'Voice Focus' exposed @ 44100 Hz mono
+[PASS] 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 44100 Hz mono
+[PASS] host bypass keeps latency and passes delayed input @ 44100 Hz mono
+[PASS] neural model active inside installed bundle: white noise reduced by 72.906922 dB @ 44100 Hz mono
+[PASS] output finite @ 44100 Hz mono
+[PASS] speech preserved at 100% (output level 0.041941)
+[PASS] parameter automation during rendering keeps output finite
+[PASS] state save/restore via ClassInfo (restored Voice Focus = 33.000000 %)
+[PASS] parameter display text for 75% is '75%'
+[PASS] 4 simultaneous instances are independent and match a solo instance
+[PASS] Cocoa UI created (764x535)
+[PASS] UI snapshot written to benchmarks/results/ui_snapshot.png
+[PASS] 10x instantiate/initialize/dispose cycles
+
+ALL PASSED: 0 failure(s)

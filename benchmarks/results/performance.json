@@ -1,0 +1,31 @@
+{
+  "machine": "Apple M5 Max",
+  "hop_inference_time_constraint_thread": {"n": 10000, "mean_ms": 3.5463, "median_ms": 3.9181, "p95_ms": 4.0139, "p99_ms": 4.0975, "p999_ms": 4.6418, "max_ms": 8.3027},
+  "model_init_ms": 6.41958,
+  "rss_model_bytes": 24576000,
+  "hop_inference": {"n": 30000, "mean_ms": 0.8809, "median_ms": 0.8818, "p95_ms": 0.9074, "p99_ms": 0.9263, "p999_ms": 0.9636, "max_ms": 1.1761},
+  "hop_real_time_factor": 0.0880897,
+  "hop_cpu_seconds_per_audio_second": 0.0880139,
+  "allocations_during_inference": 0,
+  "callbacks": {
+    "48000_64": {"callback": {"n": 15000, "mean_ms": 0.1174, "median_ms": 0.0008, "p95_ms": 0.8635, "p99_ms": 0.9200, "p999_ms": 1.3250, "max_ms": 3.9728}, "period_ms": 1.33333, "cpu_percent_one_core": 8.80274, "latency_samples": 2879, "latency_ms": 59.9792, "fifo_prefill": 479, "underruns": 0, "overruns": 0},
+    "48000_128": {"callback": {"n": 7500, "mean_ms": 0.2304, "median_ms": 0.0015, "p95_ms": 0.8737, "p99_ms": 0.9013, "p999_ms": 0.9311, "max_ms": 0.9502}, "period_ms": 2.66667, "cpu_percent_one_core": 8.63542, "latency_samples": 2879, "latency_ms": 59.9792, "fifo_prefill": 479, "underruns": 0, "overruns": 0},
+    "48000_256": {"callback": {"n": 3750, "mean_ms": 0.4607, "median_ms": 0.8376, "p95_ms": 0.8867, "p99_ms": 0.9140, "p999_ms": 0.9630, "max_ms": 0.9730}, "period_ms": 5.33333, "cpu_percent_one_core": 8.63412, "latency_samples": 2879, "latency_ms": 59.9792, "fifo_prefill": 479, "underruns": 0, "overruns": 0},
+    "48000_480": {"callback": {"n": 2000, "mean_ms": 0.8646, "median_ms": 0.8635, "p95_ms": 0.8993, "p99_ms": 0.9167, "p999_ms": 0.9401, "max_ms": 0.9578}, "period_ms": 10, "cpu_percent_one_core": 8.64155, "latency_samples": 2879, "latency_ms": 59.9792, "fifo_prefill": 479, "underruns": 0, "overruns": 0},
+    "48000_512": {"callback": {"n": 1875, "mean_ms": 0.9254, "median_ms": 0.8670, "p95_ms": 1.6999, "p99_ms": 1.7547, "p999_ms": 1.8481, "max_ms": 2.2012}, "period_ms": 10.6667, "cpu_percent_one_core": 8.67145, "latency_samples": 2879, "latency_ms": 59.9792, "fifo_prefill": 479, "underruns": 0, "overruns": 0},
+    "48000_1024": {"callback": {"n": 938, "mean_ms": 1.8489, "median_ms": 1.7394, "p95_ms": 2.6010, "p99_ms": 2.6498, "p999_ms": 2.8464, "max_ms": 2.9196}, "period_ms": 21.3333, "cpu_percent_one_core": 8.66641, "latency_samples": 2879, "latency_ms": 59.9792, "fifo_prefill": 479, "underruns": 0, "overruns": 0},
+    "96000_64": {"callback": {"n": 30000, "mean_ms": 0.0587, "median_ms": 0.0010, "p95_ms": 0.8543, "p99_ms": 0.8833, "p999_ms": 0.9114, "max_ms": 0.9855}, "period_ms": 0.666667, "cpu_percent_one_core": 8.80363, "latency_samples": 5918, "latency_ms": 61.6458, "fifo_prefill": 958, "underruns": 0, "overruns": 0},
+    "96000_128": {"callback": {"n": 15000, "mean_ms": 0.1176, "median_ms": 0.0020, "p95_ms": 0.8735, "p99_ms": 0.8973, "p999_ms": 0.9196, "max_ms": 0.9516}, "period_ms": 1.33333, "cpu_percent_one_core": 8.81377, "latency_samples": 5918, "latency_ms": 61.6458, "fifo_prefill": 958, "underruns": 0, "overruns": 0},
+    "96000_256": {"callback": {"n": 7500, "mean_ms": 0.2354, "median_ms": 0.0040, "p95_ms": 0.8877, "p99_ms": 0.9082, "p999_ms": 0.9322, "max_ms": 0.9703}, "period_ms": 2.66667, "cpu_percent_one_core": 8.82521, "latency_samples": 5918, "latency_ms": 61.6458, "fifo_prefill": 958, "underruns": 0, "overruns": 0},
+    "96000_480": {"callback": {"n": 4000, "mean_ms": 0.4419, "median_ms": 0.8370, "p95_ms": 0.9000, "p99_ms": 0.9176, "p999_ms": 0.9477, "max_ms": 0.9626}, "period_ms": 5, "cpu_percent_one_core": 8.83436, "latency_samples": 5918, "latency_ms": 61.6458, "fifo_prefill": 958, "underruns": 0, "overruns": 0},
+    "96000_512": {"callback": {"n": 3750, "mean_ms": 0.4721, "median_ms": 0.8498, "p95_ms": 0.9029, "p99_ms": 0.9210, "p999_ms": 0.9475, "max_ms": 0.9643}, "period_ms": 5.33333, "cpu_percent_one_core": 8.84988, "latency_samples": 5918, "latency_ms": 61.6458, "fifo_prefill": 958, "underruns": 0, "overruns": 0},
+    "96000_1024": {"callback": {"n": 1875, "mean_ms": 0.9451, "median_ms": 0.8893, "p95_ms": 1.7370, "p99_ms": 1.7833, "p999_ms": 1.8474, "max_ms": 1.8628}, "period_ms": 10.6667, "cpu_percent_one_core": 8.85742, "latency_samples": 5918, "latency_ms": 61.6458, "fifo_prefill": 958, "underruns": 0, "overruns": 0},
+    "44100_64": {"callback": {"n": 13782, "mean_ms": 0.1275, "median_ms": 0.0011, "p95_ms": 0.8773, "p99_ms": 0.8994, "p999_ms": 0.9192, "max_ms": 0.9854}, "period_ms": 1.45125, "cpu_percent_one_core": 8.77796, "latency_samples": 2709, "latency_ms": 61.4286, "fifo_prefill": 440, "underruns": 0, "overruns": 0},
+    "44100_128": {"callback": {"n": 6891, "mean_ms": 0.2553, "median_ms": 0.0025, "p95_ms": 0.8895, "p99_ms": 0.9079, "p999_ms": 0.9217, "max_ms": 0.9468}, "period_ms": 2.90249, "cpu_percent_one_core": 8.79154, "latency_samples": 2709, "latency_ms": 61.4286, "fifo_prefill": 440, "underruns": 0, "overruns": 0},
+    "44100_256": {"callback": {"n": 3446, "mean_ms": 0.5104, "median_ms": 0.8544, "p95_ms": 0.9027, "p99_ms": 0.9157, "p999_ms": 0.9370, "max_ms": 0.9530}, "period_ms": 5.80499, "cpu_percent_one_core": 8.7892, "latency_samples": 2709, "latency_ms": 61.4286, "fifo_prefill": 440, "underruns": 0, "overruns": 0},
+    "44100_480": {"callback": {"n": 1838, "mean_ms": 0.9561, "median_ms": 0.8814, "p95_ms": 1.7455, "p99_ms": 1.7882, "p999_ms": 1.8299, "max_ms": 1.8540}, "period_ms": 10.8844, "cpu_percent_one_core": 8.78194, "latency_samples": 2709, "latency_ms": 61.4286, "fifo_prefill": 440, "underruns": 0, "overruns": 0},
+    "44100_512": {"callback": {"n": 1723, "mean_ms": 1.0238, "median_ms": 0.8877, "p95_ms": 1.7738, "p99_ms": 1.8001, "p999_ms": 1.8339, "max_ms": 1.8530}, "period_ms": 11.61, "cpu_percent_one_core": 8.81545, "latency_samples": 2709, "latency_ms": 61.4286, "fifo_prefill": 440, "underruns": 0, "overruns": 0},
+    "44100_1024": {"callback": {"n": 862, "mean_ms": 2.0494, "median_ms": 1.7870, "p95_ms": 2.6771, "p99_ms": 2.7054, "p999_ms": 2.7543, "max_ms": 2.7594}, "period_ms": 23.22, "cpu_percent_one_core": 8.82774, "latency_samples": 2709, "latency_ms": 61.4286, "fifo_prefill": 440, "underruns": 0, "overruns": 0}
+  },
+  "rss_total_bytes": 45006848
+}

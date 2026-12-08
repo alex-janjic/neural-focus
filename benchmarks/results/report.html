@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Neural Focus – benchmark report</title>
+<style>
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;background:#111318;color:#e9eaee;max-width:1100px;margin:0 auto;padding:32px}
+h1{font-size:28px;margin:0}h2{margin-top:40px;border-bottom:1px solid #24272d;padding-bottom:6px}
+.sub{color:#8d9199}table{border-collapse:collapse;width:100%;margin:12px 0;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid #24272d;text-align:right}th:first-child{text-align:left}
+tr.sel th{color:#8ad9c1}td.best{color:#8ad9c1;font-weight:600}.chart{width:100%;background:#1a1c21;border-radius:10px}
+.chart text{fill:#8d9199;font-size:11px}.lg{font-size:11px}.card{background:#1a1c21;border-radius:12px;padding:16px;margin:12px 0}
+audio{height:30px;width:170px}code{color:#8ad9c1}.ok{color:#3aa856}.bad{color:#e0a458}img{max-width:100%;border-radius:12px}
+</style></head><body>
+<h1>neural focus. — benchmark report</h1><p class="sub">All numbers below were measured on this machine by the scripts in
+<code>benchmarks/scripts</code> and <code>tests/performance</code>. Nothing is estimated or copied from papers.</p>
+<h2>1. Model selection: candidate comparison</h2>
+<p>248 reproducible mixtures (16 VCTK utterances × 11 noise types × 5 SNRs, plus clean, reverberant and abrupt-onset items). Metrics vs. the clean reference after latency alignment. <b>Noise reduction</b> = energy removed in speech-free frames. <b>&gt;6 kHz energy</b> = high-frequency preservation in speech frames (0 dB = unchanged).</p>
+<h3>Noisy items (all conditions)</h3><table><tr><th>System</th><th>SI-SDR dB</th><th>STOI</th><th>PESQ-WB</th><th>DNSMOS SIG</th><th>DNSMOS BAK</th><th>DNSMOS OVRL</th><th>Noise reduction dB</th><th>>6 kHz energy dB</th><th>n</th></tr><tr><th>Unprocessed input</th><td>5.83</td><td>0.859</td><td>1.51</td><td>3.06</td><td>2.67</td><td>2.37</td><td>0.0</td><td>7.42</td><td>232</td></tr><tr><th>DeepFilterNet3 (reference binary)</th><td>15.79</td><td>0.920</td><td>2.72</td><td>3.40</td><td>4.06</td><td>3.13</td><td>23.4</td><td>-2.65</td><td>232</td></tr><tr class="sel"><th>DPDFNet-2 48 kHz HR (Python/ORT reference)</th><td>16.67</td><td>0.926</td><td>2.80</td><td>3.35</td><td>4.10</td><td>3.11</td><td>39.6</td><td>-2.56</td><td>232</td></tr><tr><th>DPDFNet-8 48 kHz HR (Python/ORT reference)</th><td>16.88</td><td>0.926</td><td>2.79</td><td>3.34</td><td>4.10</td><td>3.11</td><td>41.2</td><td>-2.57</td><td>232</td></tr></table>
+<h3>Already-clean speech (does enhancement harm it?)</h3><table><tr><th>System</th><th>SI-SDR dB</th><th>STOI</th><th>PESQ-WB</th><th>DNSMOS SIG</th><th>DNSMOS BAK</th><th>DNSMOS OVRL</th><th>Noise reduction dB</th><th>>6 kHz energy dB</th><th>n</th></tr><tr><th>Unprocessed input</th><td>143.40</td><td>1.000</td><td>4.64</td><td>3.52</td><td>4.04</td><td>3.22</td><td>–</td><td>0.00</td><td>16</td></tr><tr><th>DeepFilterNet3 (reference binary)</th><td>33.49</td><td>0.996</td><td>3.95</td><td>3.47</td><td>4.03</td><td>3.18</td><td>–</td><td>-0.27</td><td>16</td></tr><tr class="sel"><th>DPDFNet-2 48 kHz HR (Python/ORT reference)</th><td>22.52</td><td>0.977</td><td>4.02</td><td>3.53</td><td>4.15</td><td>3.29</td><td>–</td><td>-0.10</td><td>16</td></tr><tr><th>DPDFNet-8 48 kHz HR (Python/ORT reference)</th><td>22.56</td><td>0.979</td><td>3.93</td><td>3.48</td><td>4.14</td><td>3.24</td><td>–</td><td>-0.06</td><td>16</td></tr></table>
+<h3>SI-SDR by input SNR</h3><svg viewBox="0 0 760 310" class="chart"><rect x="40.0" y="322.6" width="24.5" height="-52.6" fill="#6b6f77"><title>Unprocessed input snr:-5: -5.14</title></rect><rect x="67.2" y="174.6" width="24.5" height="95.4" fill="#d98b6a"><title>DeepFilterNet3 (reference binary) snr:-5: 9.31</title></rect><rect x="94.4" y="142.9" width="24.5" height="127.1" fill="#5585c0"><title>DPDFNet-2 48 kHz HR (Python/ORT reference) snr:-5: 12.41</title></rect><rect x="121.6" y="138.2" width="24.5" height="131.8" fill="#a58ad9"><title>DPDFNet-8 48 kHz HR (Python/ORT reference) snr:-5: 12.87</title></rect><text x="94.4" y="288" text-anchor="middle">-5 dB</text><rect x="176.0" y="271.0" width="24.5" height="-1.0" fill="#6b6f77"><title>Unprocessed input snr:0: -0.10</title></rect><rect x="203.2" y="134.3" width="24.5" height="135.7" fill="#d98b6a"><title>DeepFilterNet3 (reference binary) snr:0: 13.25</title></rect><rect x="230.4" y="116.3" width="24.5" height="153.7" fill="#5585c0"><title>DPDFNet-2 48 kHz HR (Python/ORT reference) snr:0: 15.01</title></rect><rect x="257.6" y="113.8" width="24.5" height="156.2" fill="#a58ad9"><title>DPDFNet-8 48 kHz HR (Python/ORT reference) snr:0: 15.25</title></rect><text x="230.4" y="288" text-anchor="middle">0 dB</text><rect x="312.0" y="220.1" width="24.5" height="49.9" fill="#6b6f77"><title>Unprocessed input snr:5: 4.87</title></rect><rect x="339.2" y="102.9" width="24.5" height="167.1" fill="#d98b6a"><title>DeepFilterNet3 (reference binary) snr:5: 16.31</title></rect><rect x="366.4" y="92.7" width="24.5" height="177.3" fill="#5585c0"><title>DPDFNet-2 48 kHz HR (Python/ORT reference) snr:5: 17.31</title></rect><rect x="393.6" y="90.9" width="24.5" height="179.1" fill="#a58ad9"><title>DPDFNet-8 48 kHz HR (Python/ORT reference) snr:5: 17.49</title></rect><text x="366.4" y="288" text-anchor="middle">5 dB</text><rect x="448.0" y="168.8" width="24.5" height="101.2" fill="#6b6f77"><title>Unprocessed input snr:10: 9.88</title></rect><rect x="475.2" y="79.3" width="24.5" height="190.7" fill="#d98b6a"><title>DeepFilterNet3 (reference binary) snr:10: 18.62</title></rect><rect x="502.4" y="75.0" width="24.5" height="195.0" fill="#5585c0"><title>DPDFNet-2 48 kHz HR (Python/ORT reference) snr:10: 19.04</title></rect><rect x="529.6" y="73.2" width="24.5" height="196.8" fill="#a58ad9"><title>DPDFNet-8 48 kHz HR (Python/ORT reference) snr:10: 19.21</title></rect><text x="502.4" y="288" text-anchor="middle">10 dB</text><rect x="584.0" y="67.3" width="24.5" height="202.7" fill="#6b6f77"><title>Unprocessed input snr:20: 19.79</title></rect><rect x="611.2" y="33.6" width="24.5" height="236.4" fill="#d98b6a"><title>DeepFilterNet3 (reference binary) snr:20: 23.08</title></rect><rect x="638.4" y="51.0" width="24.5" height="219.0" fill="#5585c0"><title>DPDFNet-2 48 kHz HR (Python/ORT reference) snr:20: 21.38</title></rect><rect x="665.6" y="50.7" width="24.5" height="219.3" fill="#a58ad9"><title>DPDFNet-8 48 kHz HR (Python/ORT reference) snr:20: 21.42</title></rect><text x="638.4" y="288" text-anchor="middle">20 dB</text><rect x="40" y="298" width="10" height="10" fill="#6b6f77"/><text x="54" y="307" class="lg">Unprocessed input</text><rect x="230" y="298" width="10" height="10" fill="#d98b6a"/><text x="244" y="307" class="lg">DeepFilterNet3</text><rect x="420" y="298" width="10" height="10" fill="#5585c0"/><text x="434" y="307" class="lg">DPDFNet-2 48 kHz HR</text><rect x="610" y="298" width="10" height="10" fill="#a58ad9"/><text x="624" y="307" class="lg">DPDFNet-8 48 kHz HR</text></svg>
+<h3>SI-SDR (dB) per noise type</h3><table><tr><th>Condition</th><th>Unprocessed input</th><th>DeepFilterNet3 (reference binary)</th><th>DPDFNet-2 48 kHz HR (Python/ORT reference)</th><th>DPDFNet-8 48 kHz HR (Python/ORT reference)</th></tr><tr><th>cafeteria</th><td>5.75</td><td>13.44</td><td>14.21</td><td class=best>14.61</td></tr><tr><th>fan</th><td>6.76</td><td>14.62</td><td>15.37</td><td class=best>15.49</td></tr><tr><th>hum</th><td>5.69</td><td>12.30</td><td>15.27</td><td class=best>15.62</td></tr><tr><th>keyboard</th><td>5.80</td><td>16.64</td><td>17.65</td><td class=best>17.92</td></tr><tr><th>kitchen</th><td>5.70</td><td>19.33</td><td>19.57</td><td class=best>19.63</td></tr><tr><th>livingroom</th><td>5.77</td><td>15.85</td><td>16.54</td><td class=best>17.00</td></tr><tr><th>mouseclick</th><td>5.78</td><td>18.77</td><td>18.45</td><td class=best>19.01</td></tr><tr><th>none</th><td>143.40</td><td class=best>33.49</td><td>22.52</td><td>22.56</td></tr><tr><th>office</th><td>5.76</td><td>20.40</td><td class=best>21.40</td><td>21.35</td></tr><tr><th>onset</th><td>8.01</td><td>18.29</td><td>19.73</td><td class=best>19.95</td></tr><tr><th>pink</th><td>6.02</td><td>12.10</td><td>15.25</td><td class=best>15.33</td></tr><tr><th>reverb</th><td>5.02</td><td class=best>6.40</td><td>5.63</td><td>5.66</td></tr><tr><th>reverb+office</th><td>2.53</td><td class=best>5.05</td><td>4.74</td><td>4.80</td></tr><tr><th>traffic</th><td>5.71</td><td>16.18</td><td>16.19</td><td class=best>16.29</td></tr><tr><th>white</th><td>5.72</td><td class=best>17.63</td><td>17.44</td><td>17.48</td></tr></table>
+<h3>PESQ-WB per noise type</h3><table><tr><th>Condition</th><th>Unprocessed input</th><th>DeepFilterNet3 (reference binary)</th><th>DPDFNet-2 48 kHz HR (Python/ORT reference)</th><th>DPDFNet-8 48 kHz HR (Python/ORT reference)</th></tr><tr><th>cafeteria</th><td>1.38</td><td>2.25</td><td class=best>2.31</td><td>2.26</td></tr><tr><th>fan</th><td>1.42</td><td class=best>2.71</td><td>2.68</td><td>2.57</td></tr><tr><th>hum</th><td>1.45</td><td>2.65</td><td>3.11</td><td class=best>3.21</td></tr><tr><th>keyboard</th><td>1.25</td><td>2.66</td><td>2.85</td><td class=best>2.88</td></tr><tr><th>kitchen</th><td>1.60</td><td>3.16</td><td class=best>3.22</td><td>3.20</td></tr><tr><th>livingroom</th><td>1.61</td><td>2.69</td><td>2.75</td><td class=best>2.76</td></tr><tr><th>mouseclick</th><td>1.61</td><td>2.96</td><td>3.15</td><td class=best>3.23</td></tr><tr><th>none</th><td>4.64</td><td>3.95</td><td class=best>4.02</td><td>3.93</td></tr><tr><th>office</th><td>2.32</td><td>3.36</td><td class=best>3.47</td><td>3.40</td></tr><tr><th>onset</th><td>1.62</td><td>3.37</td><td>3.43</td><td class=best>3.52</td></tr><tr><th>pink</th><td>1.28</td><td class=best>2.38</td><td>2.33</td><td>2.27</td></tr><tr><th>reverb</th><td>1.51</td><td class=best>2.02</td><td>1.70</td><td>1.70</td></tr><tr><th>reverb+office</th><td>1.42</td><td class=best>1.96</td><td>1.83</td><td>1.84</td></tr><tr><th>traffic</th><td>1.48</td><td class=best>2.72</td><td>2.72</td><td>2.69</td></tr><tr><th>white</th><td>1.23</td><td class=best>2.54</td><td>2.49</td><td>2.45</td></tr></table>
+<div class="card"><b>Latency and compute (measured)</b><table>
+<tr><th>Model</th><th>Hop-synchronous latency</th><th>Streaming latency, arbitrary host blocks @48 kHz</th><th>Inference / 10 ms hop</th><th>Licence</th></tr>
+<tr><th>DeepFilterNet3</th><td>30 ms (1440 smp)</td><td>40 ms (1919 smp)</td><td>not integrated</td><td>MIT / Apache-2.0</td></tr>
+<tr class="sel"><th>DPDFNet-2 48 kHz HR</th><td>50 ms (2400 smp)</td><td>60 ms (2879 smp)</td><td>0.881 ms (native)</td><td>Apache-2.0</td></tr>
+<tr><th>DPDFNet-8 48 kHz HR</th><td>50 ms</td><td>60 ms</td><td>≈3.1 ms (native, pre-optimisation)</td><td>Apache-2.0</td></tr>
+</table></div>
+<h2>2. Production implementation vs reference</h2>
+<p>The native C++ engine (allocation-free graph executor, same streaming STFT) rendered every item; <code>native</code> at 100 % must reproduce the Python/ONNX Runtime reference <code>dpdfnet2</code>.</p>
+<table><tr><th>System</th><th>SI-SDR dB</th><th>STOI</th><th>PESQ-WB</th><th>DNSMOS SIG</th><th>DNSMOS BAK</th><th>DNSMOS OVRL</th><th>Noise reduction dB</th><th>>6 kHz energy dB</th><th>n</th></tr><tr class="sel"><th>DPDFNet-2 48 kHz HR (Python/ORT reference)</th><td>16.67</td><td>0.926</td><td>2.80</td><td>3.35</td><td>4.10</td><td>3.11</td><td>39.6</td><td>-2.56</td><td>232</td></tr><tr class="sel"><th>Neural Focus native engine @ 100 %</th><td>16.67</td><td>0.926</td><td>2.80</td><td>3.35</td><td>4.10</td><td>3.11</td><td>39.6</td><td>-2.56</td><td>232</td></tr><tr class="sel"><th>Neural Focus native engine @ 75 % (default)</th><td>16.66</td><td>0.921</td><td>2.65</td><td>3.42</td><td>3.96</td><td>3.11</td><td>27.5</td><td>-1.42</td><td>232</td></tr><tr class="sel"><th>Neural Focus native engine @ 50 %</th><td>15.73</td><td>0.915</td><td>2.33</td><td>3.48</td><td>3.70</td><td>3.03</td><td>17.9</td><td>0.43</td><td>232</td></tr><tr class="sel"><th>Neural Focus native engine @ 25 %</th><td>12.33</td><td>0.899</td><td>1.92</td><td>3.41</td><td>3.28</td><td>2.79</td><td>8.9</td><td>3.31</td><td>232</td></tr></table>
+<h3>Clean speech through each strength setting</h3><table><tr><th>System</th><th>SI-SDR dB</th><th>STOI</th><th>PESQ-WB</th><th>DNSMOS SIG</th><th>DNSMOS BAK</th><th>DNSMOS OVRL</th><th>Noise reduction dB</th><th>>6 kHz energy dB</th><th>n</th></tr><tr class="sel"><th>DPDFNet-2 48 kHz HR (Python/ORT reference)</th><td>22.52</td><td>0.977</td><td>4.02</td><td>3.53</td><td>4.15</td><td>3.29</td><td>–</td><td>-0.10</td><td>16</td></tr><tr class="sel"><th>Neural Focus native engine @ 100 %</th><td>22.52</td><td>0.977</td><td>4.02</td><td>3.53</td><td>4.15</td><td>3.29</td><td>–</td><td>-0.10</td><td>16</td></tr><tr class="sel"><th>Neural Focus native engine @ 75 % (default)</th><td>22.80</td><td>0.982</td><td>4.10</td><td>3.57</td><td>4.18</td><td>3.35</td><td>–</td><td>-0.10</td><td>16</td></tr><tr class="sel"><th>Neural Focus native engine @ 50 %</th><td>23.63</td><td>0.990</td><td>4.30</td><td>3.56</td><td>4.17</td><td>3.32</td><td>–</td><td>-0.09</td><td>16</td></tr><tr class="sel"><th>Neural Focus native engine @ 25 %</th><td>26.36</td><td>0.997</td><td>4.47</td><td>3.54</td><td>4.13</td><td>3.28</td><td>–</td><td>-0.07</td><td>16</td></tr></table>
+<h2>3. Real-time performance</h2>
+<div class="card"><table>
+<tr><th>Machine</th><td>Apple M5 Max</td></tr>
+<tr><th>Model initialisation</th><td>6.4 ms</td></tr>
+<tr><th>Model memory (RSS increase)</th><td>24.6 MB</td></tr>
+<tr><th>Hop inference, default thread: mean / median / p95 / p99 / p99.9 / max</th><td>0.881 / 0.882 / 0.907 / 0.926 / 0.964 / 1.176 ms (n=30000)</td></tr>
+<tr><th>Hop inference, time-constraint thread without audio workgroup (pessimistic)</th><td>3.546 / 3.918 / 4.014 / 4.098 / 4.642 / 8.303 ms</td></tr>
+<tr><th>Real-time factor (mean inference / 10 ms)</th><td>0.0881</td></tr>
+<tr><th>Heap allocations during inference</th><td>0</td></tr>
+</table></div><h3>Audio callback cost (stereo, 75 %)</h3><table><tr><th>Rate / block</th><th>Period ms</th><th>Mean ms</th><th>p99 ms</th><th>Max ms</th><th>CPU % one core</th><th>Latency</th><th>Under/overruns</th></tr>
+<tr><th>48 kHz / 64</th><td>1.33</td><td>0.117</td><td>0.920</td><td>3.973</td><td>8.80</td><td>2879 smp (60.0 ms)</td><td>0/0</td></tr>
+<tr><th>48 kHz / 128</th><td>2.67</td><td>0.230</td><td>0.901</td><td>0.950</td><td>8.64</td><td>2879 smp (60.0 ms)</td><td>0/0</td></tr>
+<tr><th>48 kHz / 256</th><td>5.33</td><td>0.461</td><td>0.914</td><td>0.973</td><td>8.63</td><td>2879 smp (60.0 ms)</td><td>0/0</td></tr>
+<tr><th>48 kHz / 480</th><td>10.00</td><td>0.865</td><td>0.917</td><td>0.958</td><td>8.64</td><td>2879 smp (60.0 ms)</td><td>0/0</td></tr>
+<tr><th>48 kHz / 512</th><td>10.67</td><td>0.925</td><td>1.755</td><td>2.201</td><td>8.67</td><td>2879 smp (60.0 ms)</td><td>0/0</td></tr>
+<tr><th>48 kHz / 1024</th><td>21.33</td><td>1.849</td><td>2.650</td><td>2.920</td><td>8.67</td><td>2879 smp (60.0 ms)</td><td>0/0</td></tr>
+<tr><th>96 kHz / 64</th><td>0.67</td><td>0.059</td><td>0.883</td><td>0.986</td><td>8.80</td><td>5918 smp (61.6 ms)</td><td>0/0</td></tr>
+<tr><th>96 kHz / 128</th><td>1.33</td><td>0.118</td><td>0.897</td><td>0.952</td><td>8.81</td><td>5918 smp (61.6 ms)</td><td>0/0</td></tr>
+<tr><th>96 kHz / 256</th><td>2.67</td><td>0.235</td><td>0.908</td><td>0.970</td><td>8.83</td><td>5918 smp (61.6 ms)</td><td>0/0</td></tr>
+<tr><th>96 kHz / 480</th><td>5.00</td><td>0.442</td><td>0.918</td><td>0.963</td><td>8.83</td><td>5918 smp (61.6 ms)</td><td>0/0</td></tr>
+<tr><th>96 kHz / 512</th><td>5.33</td><td>0.472</td><td>0.921</td><td>0.964</td><td>8.85</td><td>5918 smp (61.6 ms)</td><td>0/0</td></tr>
+<tr><th>96 kHz / 1024</th><td>10.67</td><td>0.945</td><td>1.783</td><td>1.863</td><td>8.86</td><td>5918 smp (61.6 ms)</td><td>0/0</td></tr>
+<tr><th>44.1 kHz / 64</th><td>1.45</td><td>0.128</td><td>0.899</td><td>0.985</td><td>8.78</td><td>2709 smp (61.4 ms)</td><td>0/0</td></tr>
+<tr><th>44.1 kHz / 128</th><td>2.90</td><td>0.255</td><td>0.908</td><td>0.947</td><td>8.79</td><td>2709 smp (61.4 ms)</td><td>0/0</td></tr>
+<tr><th>44.1 kHz / 256</th><td>5.80</td><td>0.510</td><td>0.916</td><td>0.953</td><td>8.79</td><td>2709 smp (61.4 ms)</td><td>0/0</td></tr>
+<tr><th>44.1 kHz / 480</th><td>10.88</td><td>0.956</td><td>1.788</td><td>1.854</td><td>8.78</td><td>2709 smp (61.4 ms)</td><td>0/0</td></tr>
+<tr><th>44.1 kHz / 512</th><td>11.61</td><td>1.024</td><td>1.800</td><td>1.853</td><td>8.82</td><td>2709 smp (61.4 ms)</td><td>0/0</td></tr>
+<tr><th>44.1 kHz / 1024</th><td>23.22</td><td>2.049</td><td>2.705</td><td>2.759</td><td>8.83</td><td>2709 smp (61.4 ms)</td><td>0/0</td></tr>
+</table>
+<h2>4. Stability</h2>
+<div class="card"><b>60-minute real-time soak</b> (60 min audio, 60.0 min wall, block 512 @ 48 kHz)<table>
+<tr><th>Callback mean / p99 / p99.9 / max</th><td>3.429 / 6.710 / 7.838 / 8.371 ms (period 10.67 ms)</td></tr>
+<tr><th>Deadline misses (callback &gt; period)</th><td>0</td></tr>
+<tr><th>Hops / max hop</th><td>360000 / 4.91 ms</td></tr>
+<tr><th>Underruns / overruns / overload fallbacks / model faults / non-finite</th><td>0 / 0 / 0 / 0 / 0</td></tr>
+<tr><th>RSS start → end</th><td>46.4 → 49.1 MB (120 samples, min 46.4, max 46.4 MB)</td></tr>
+</table></div>
+<div class="card"><b>Soak under CPU + memory pressure</b> (15 min audio, 15.0 min wall, block 512 @ 48 kHz)<table>
+<tr><th>Callback mean / p99 / p99.9 / max</th><td>1.330 / 2.625 / 2.812 / 3.128 ms (period 10.67 ms)</td></tr>
+<tr><th>Deadline misses (callback &gt; period)</th><td>0</td></tr>
+<tr><th>Hops / max hop</th><td>90000 / 2.27 ms</td></tr>
+<tr><th>Underruns / overruns / overload fallbacks / model faults / non-finite</th><td>0 / 0 / 0 / 0 / 0</td></tr>
+<tr><th>RSS start → end</th><td>44.7 → 2436.4 MB (30 samples, min 2436.0, max 2436.0 MB)</td></tr>
+</table></div>
+<h2>5. Installed Audio Unit validation</h2>
+<p><span class=ok>All checks passed</span> (native AudioToolbox host <code>nf_auhost</code> loading the installed component).</p><ul>
+<li>PASS: component aufx/Nfoc/Nfcs is registered with macOS</li>
+<li>PASS: component name &#x27;Neural Focus: Neural Focus&#x27;</li>
+<li>PASS: component version 1.0.0</li>
+<li>PASS: instantiate + initialize @ 48000 Hz stereo</li>
+<li>PASS: reports latency 2879 samples (59.979167 ms) @ 48000 Hz stereo</li>
+<li>PASS: parameter &#x27;Voice Focus&#x27; exposed @ 48000 Hz stereo</li>
+<li>PASS: 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 48000 Hz stereo</li>
+<li>PASS: host bypass keeps latency and passes delayed input @ 48000 Hz stereo</li>
+<li>PASS: neural model active inside installed bundle: white noise reduced by 67.446582 dB @ 48000 Hz stereo</li>
+<li>PASS: output finite @ 48000 Hz stereo</li>
+<li>PASS: instantiate + initialize @ 48000 Hz mono</li>
+<li>PASS: reports latency 2879 samples (59.979167 ms) @ 48000 Hz mono</li>
+<li>PASS: parameter &#x27;Voice Focus&#x27; exposed @ 48000 Hz mono</li>
+<li>PASS: 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 48000 Hz mono</li>
+<li>PASS: host bypass keeps latency and passes delayed input @ 48000 Hz mono</li>
+<li>PASS: neural model active inside installed bundle: white noise reduced by 63.868007 dB @ 48000 Hz mono</li>
+<li>PASS: output finite @ 48000 Hz mono</li>
+<li>PASS: instantiate + initialize @ 96000 Hz stereo</li>
+<li>PASS: reports latency 5918 samples (61.645833 ms) @ 96000 Hz stereo</li>
+<li>PASS: parameter &#x27;Voice Focus&#x27; exposed @ 96000 Hz stereo</li>
+<li>PASS: 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 96000 Hz stereo</li>
+<li>PASS: host bypass keeps latency and passes delayed input @ 96000 Hz stereo</li>
+<li>PASS: neural model active inside installed bundle: white noise reduced by 70.220020 dB @ 96000 Hz stereo</li>
+<li>PASS: output finite @ 96000 Hz stereo</li>
+<li>PASS: instantiate + initialize @ 96000 Hz mono</li>
+<li>PASS: reports latency 5918 samples (61.645833 ms) @ 96000 Hz mono</li>
+<li>PASS: parameter &#x27;Voice Focus&#x27; exposed @ 96000 Hz mono</li>
+<li>PASS: 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 96000 Hz mono</li>
+<li>PASS: host bypass keeps latency and passes delayed input @ 96000 Hz mono</li>
+<li>PASS: neural model active inside installed bundle: white noise reduced by 66.726127 dB @ 96000 Hz mono</li>
+<li>PASS: output finite @ 96000 Hz mono</li>
+<li>PASS: instantiate + initialize @ 44100 Hz stereo</li>
+<li>PASS: reports latency 2709 samples (61.428571 ms) @ 44100 Hz stereo</li>
+<li>PASS: parameter &#x27;Voice Focus&#x27; exposed @ 44100 Hz stereo</li>
+<li>PASS: 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 44100 Hz stereo</li>
+<li>PASS: host bypass keeps latency and passes delayed input @ 44100 Hz stereo</li>
+<li>PASS: neural model active inside installed bundle: white noise reduced by 74.771525 dB @ 44100 Hz stereo</li>
+<li>PASS: output finite @ 44100 Hz stereo</li>
+<li>PASS: instantiate + initialize @ 44100 Hz mono</li>
+<li>PASS: reports latency 2709 samples (61.428571 ms) @ 44100 Hz mono</li>
+<li>PASS: parameter &#x27;Voice Focus&#x27; exposed @ 44100 Hz mono</li>
+<li>PASS: 0% strength = input delayed by reported latency, bit-exact, random block sizes @ 44100 Hz mono</li>
+<li>PASS: host bypass keeps latency and passes delayed input @ 44100 Hz mono</li>
+<li>PASS: neural model active inside installed bundle: white noise reduced by 72.906922 dB @ 44100 Hz mono</li>
+<li>PASS: output finite @ 44100 Hz mono</li>
+<li>PASS: speech preserved at 100% (output level 0.041941)</li>
+<li>PASS: parameter automation during rendering keeps output finite</li>
+<li>PASS: state save/restore via ClassInfo (restored Voice Focus = 33.000000 %)</li>
+<li>PASS: parameter display text for 75% is &#x27;75%&#x27;</li>
+<li>PASS: 4 simultaneous instances are independent and match a solo instance</li>
+<li>PASS: Cocoa UI created (764x535)</li>
+<li>PASS: UI snapshot written to benchmarks/results/ui_snapshot.png</li>
+<li>PASS: 10x instantiate/initialize/dispose cycles</li>
+</ul>
+<h3>Plug-in UI (captured from the installed AU view)</h3><img src="ui_snapshot.png" alt="Neural Focus UI">
+<h2>6. Listen: before / after</h2><p>Latency-aligned, no level normalisation. Files in <code>benchmarks/results/samples/</code>.</p><table><tr><th>Scenario</th><th>Input</th><th>Neural Focus 75 %</th><th>Neural Focus 100 %</th><th>DeepFilterNet3</th><th>Clean reference</th></tr>
+<tr><th>keyboard_snr+0</th><td><audio controls preload="none" src="samples/keyboard_snr+0_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/keyboard_snr+0_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/keyboard_snr+0_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/keyboard_snr+0_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/keyboard_snr+0_5_clean_reference.wav"></audio></td></tr>
+<tr><th>keyboard_snr+5</th><td><audio controls preload="none" src="samples/keyboard_snr+5_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/keyboard_snr+5_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/keyboard_snr+5_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/keyboard_snr+5_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/keyboard_snr+5_5_clean_reference.wav"></audio></td></tr>
+<tr><th>mouseclick_snr+5</th><td><audio controls preload="none" src="samples/mouseclick_snr+5_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/mouseclick_snr+5_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/mouseclick_snr+5_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/mouseclick_snr+5_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/mouseclick_snr+5_5_clean_reference.wav"></audio></td></tr>
+<tr><th>fan_snr+0</th><td><audio controls preload="none" src="samples/fan_snr+0_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/fan_snr+0_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/fan_snr+0_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/fan_snr+0_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/fan_snr+0_5_clean_reference.wav"></audio></td></tr>
+<tr><th>hum_snr+5</th><td><audio controls preload="none" src="samples/hum_snr+5_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/hum_snr+5_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/hum_snr+5_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/hum_snr+5_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/hum_snr+5_5_clean_reference.wav"></audio></td></tr>
+<tr><th>traffic_snr+0</th><td><audio controls preload="none" src="samples/traffic_snr+0_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/traffic_snr+0_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/traffic_snr+0_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/traffic_snr+0_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/traffic_snr+0_5_clean_reference.wav"></audio></td></tr>
+<tr><th>office_snr+5</th><td><audio controls preload="none" src="samples/office_snr+5_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/office_snr+5_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/office_snr+5_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/office_snr+5_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/office_snr+5_5_clean_reference.wav"></audio></td></tr>
+<tr><th>cafeteria_snr+5</th><td><audio controls preload="none" src="samples/cafeteria_snr+5_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/cafeteria_snr+5_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/cafeteria_snr+5_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/cafeteria_snr+5_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/cafeteria_snr+5_5_clean_reference.wav"></audio></td></tr>
+<tr><th>kitchen_snr+0</th><td><audio controls preload="none" src="samples/kitchen_snr+0_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/kitchen_snr+0_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/kitchen_snr+0_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/kitchen_snr+0_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/kitchen_snr+0_5_clean_reference.wav"></audio></td></tr>
+<tr><th>pink_snr-5</th><td><audio controls preload="none" src="samples/pink_snr-5_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/pink_snr-5_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/pink_snr-5_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/pink_snr-5_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/pink_snr-5_5_clean_reference.wav"></audio></td></tr>
+<tr><th>reverb</th><td><audio controls preload="none" src="samples/reverb_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/reverb_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/reverb_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/reverb_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/reverb_5_clean_reference.wav"></audio></td></tr>
+<tr><th>none</th><td><audio controls preload="none" src="samples/none_1_noisy.wav"></audio></td><td><audio controls preload="none" src="samples/none_2_neural_focus_75.wav"></audio></td><td><audio controls preload="none" src="samples/none_3_neural_focus_100.wav"></audio></td><td><audio controls preload="none" src="samples/none_4_deepfilternet3.wav"></audio></td><td><audio controls preload="none" src="samples/none_5_clean_reference.wav"></audio></td></tr>
+</table></body></html>
