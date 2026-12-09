@@ -28,5 +28,24 @@ if [[ $SAN == 1 ]]; then
     --gtest_filter='RingBuffer.*:Streaming.Concurrent*:Engine.MultipleInstances*:Engine.Bypass*' --gtest_brief=1
   ok "TSan clean"
   step "Leak check (macOS leaks)"
-  leaks --atExit -- "$ROOT/build/release/nf_tests" --gtest_filter='Enhancer.*:NeuralGraph.*:Engine.Multiple*:Streaming.Repeated*' --gtest_brief=1 | grep -E "leaks for" 
+  # leaks must attach to the process (task_for_pid). On an unattended machine (CI) that
+  # authorisation would wait forever for a GUI prompt, so run it as root there instead. A hard
+  # time limit turns any other hang into a failure instead of a stuck job.
+  LEAKS=(leaks)
+  if [[ -n "${CI:-}" ]] && sudo -n true 2>/dev/null; then LEAKS=(sudo -n leaks); fi
+  LEAKS_LOG="$(mktemp -t nf_leaks)"
+  set +e
+  perl -e 'alarm shift; exec @ARGV or die "exec: $!"' 900 \
+    "${LEAKS[@]}" --atExit -- "$ROOT/build/release/nf_tests" \
+    --gtest_filter='Enhancer.*:NeuralGraph.*:Engine.Multiple*:Streaming.Repeated*' --gtest_brief=1 \
+    >"$LEAKS_LOG" 2>&1
+  LEAKS_RC=$?
+  set -e
+  grep -E "leaks for|PASSED|FAILED" "$LEAKS_LOG" || true
+  if [[ $LEAKS_RC == 142 ]]; then rm -f "$LEAKS_LOG"; die "leak check timed out after 15 minutes"; fi
+  if ! grep -qE "^Process [0-9]+: 0 leaks for" "$LEAKS_LOG"; then
+    tail -40 "$LEAKS_LOG" >&2; rm -f "$LEAKS_LOG"; die "leak check failed (exit $LEAKS_RC)"
+  fi
+  rm -f "$LEAKS_LOG"
+  ok "no leaks"
 fi
